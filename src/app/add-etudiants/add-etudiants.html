@@ -1,0 +1,45 @@
+<div class="container">
+<div>
+<h2>Ajouter un Etudiant :</h2>
+</div>
+<form (ngSubmit)="addEtudiant()">
+<div class="col-sm-2 col-md-2 col-lg-2">
+<label >ID Etudiant</label>
+<input type="text" [(ngModel)]="newEtudiant.idEtudiant"
+name="idEtudiant" class="form-control">
+</div>
+<div class="col-sm-4 col-md-4 col-lg-4" >
+<label >Nom Etudiant</label>
+<input type="text"[(ngModel)]= "newEtudiant.nomEtudiant"
+name="nomEtudiant" class="form-control">
+</div>
+<div class="col-sm-2 col-md-2 col-lg-2">
+<label >Prenom Etudiant</label>
+<input type="text" [(ngModel)]= "newEtudiant.prenomEtudiant"
+name="prenomEtudiant" class="form-control">
+</div>
+<div class="col-sm-4 col-md-4 col-lg-4">
+<label >Classe</label>
+<input type="text" [(ngModel)]= "newEtudiant.classe"
+name="classeEtudiant" class="form-control">
+</div>
+<div class="col-sm-2 col-md-2 col-lg-2">
+<label >DateNaissance</label>
+<input type="date" [(ngModel)]= "newEtudiant.dateNaissance"
+name="dateNaissance" class="form-control">
+</div>
+ <div class="col-sm-4 col-md-4 col-lg-4"> 
+    <label>Departement</label> 
+    <select class="form-control form-control-lg" id="idDep"    name="idDep" 
+[(ngModel)]="newIdDep"> 
+         @for(dep of departements; track dep.idDep){   
+              <option [value]="dep.idDep"> {{dep.nomDep}} </option> 
+            } 
+     </select> 
+  </div> 
+ 
+		<div class="mt-2">
+			<button type="submit" (click)="addEtudiant()" class="btn btn-success">Ajouter</button>
+		</div>
+</form>
+</div>

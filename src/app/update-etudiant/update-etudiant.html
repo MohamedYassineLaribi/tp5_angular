@@ -1,0 +1,41 @@
+<div class="container" *ngIf="currentEtudiant">
+	<div>
+		<h2>Modifier un étudiant :</h2>
+	</div>
+	<form>
+		<div class="row">
+			<div class="col-sm-2 col-md-2 col-lg-2">
+				<label>ID</label>
+				<input type="text" [(ngModel)]="currentEtudiant.idEtudiant" name="idEtudiant" class="form-control" readonly>
+			</div>
+			<div class="col-sm-4 col-md-4 col-lg-4">
+				<label>Nom</label>
+				<input type="text" [(ngModel)]="currentEtudiant.nomEtudiant" name="nomEtudiant" class="form-control">
+			</div>
+			<div class="col-sm-4 col-md-4 col-lg-4">
+				<label>Prénom</label>
+				<input type="text" [(ngModel)]="currentEtudiant.prenomEtudiant" name="prenomEtudiant" class="form-control">
+			</div>
+		</div>
+		<div class="row mt-2">
+			<div class="col-sm-3 col-md-3 col-lg-3">
+				<label>Classe</label>
+				<input type="text" [(ngModel)]="currentEtudiant.classe" name="classe" class="form-control">
+			</div>
+			<div class="col-sm-4 col-md-4 col-lg-4">
+				<label>Date de naissance</label>
+				<input type="date" [ngModel]="currentEtudiant.dateNaissance | date: 'yyyy-MM-dd'" (ngModelChange)="currentEtudiant.dateNaissance = $event" name="dateNaissance" class="form-control">
+			</div>
+			<select class="form-control form-control-lg" id="idDep" name="idDep" 
+				[(ngModel)]="updatedDepId"> 
+				@for(cat of departements; track cat.idDep) 
+					{ 
+						<option  [value]="cat.idDep">  {{cat.nomDep}} </option> 
+					} 
+			</select>
+		</div>
+		<div class="mt-3">
+			<button type="submit" (click)="updateEtudiant()" class="btn btn-success">Modifier</button>
+		</div>
+	</form>
+</div>
